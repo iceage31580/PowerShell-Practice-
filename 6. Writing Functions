@@ -1,1 +1,21 @@
+  So far, the code that has been written has been fairly one-dimensional: your scripts had a single task. 
+  And while there's nothing wrong with a script that can only access files in afolder, you'll want code that can do more than one thing as more robust PowerShell tools are needed. 
+
+  There's nothing stopping you from packing more and more into a script. 
+  You could write a thousand lines of code do hundreds of tasks, all in a single, uninterrupted block of code. 
+  But that script would be a mess to read and a mess to work with. 
+  You could break each task into its own script, but that would be a mess to use. 
+  You want one tool that can do many things, not a hundred that can each do a single thing. 
+
+  To do this, you'll break each task into its own function: a labeled piece of code that performs a single task. 
+  A function is defined once. 
+  You write the code to solve a certain problem once, store it in a function, and anytime you run into that problem, you just use-or call-the function that solves it. 
+  Functions dramatically increase the usability and readability of your code, making it easier to work with. 
+  In this chapter, you'll lean to write functions, add and manage your functions' parameters, and set up functions to accept pipeline input. 
+  But first, let's look at a bit of terminology. 
+
+Functions vs Cmdlets
+
+  If the idea of a function sounds familiar, it is probably because it sounds a bit like the cmdlets you've been using throughout this book, such as Start-Service and Write-Host. 
+  These are also named pieces of code that solve a single problem. 
 
