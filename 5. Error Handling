@@ -203,6 +203,41 @@ Exploring the $Error Automatic Variable
 
   To demonstrate the $Error variable, let's go to the console and run a command that you know will return a non-terminating error. (Page 66) 
 
+PS> Get-Item -Path C:\NotFound.txt
+Get-Item : Cannot find path 'C:\NotFound.txt' because it does not exit. 
+At line:1 char:1
++ Get-Item -Path C:\NotFound.txt
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++ CategoryInfo: ObjectNotFound: (C:\NotFound.txt:String) [Get-Item], ItemNotFoundException
+  + FullyQualifiedErrorId: PathNotFound, Microsoft.Powershell.Commands.GetItemCommand
+
+  Now, in the same PowerShell session, examine the $Error variable
+
+PS> $Error
+Get-Item : Cannot find path 'C:\NotFound.txt' because it does not exit. 
+At line:1 char:1
++ Get-Item -Path C:\NotFound.txt
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++ Category : ObjectNotFound: (C:\NotFound.txt:String) [Get-Itme], ItemNotFoundException 
+  + FullyQualifiedErrorId : PathNotFound, Microsoft.PowerShell.Commands.GetItemCommand 
+--snip--
+
+  Unless you're working in a brand-new session, chances are you see a long list of errors. 
+  To access a specific one, you can use index notation just as you would with any other array. 
+  The error in $Error are added to the front of the array, so $Error[0] is the most recent, $Error[1] the second most recent, and so forth. 
+
+Summary
+
+  Error Handling in PowerShell is a massive topic, and this chapter covered only the basics. 
+  If you'd like to dive deeper, check out the about_try_catch_finally help topic by running Get-Help about try_catch_finally. 
+  Another resource is the Big Book of Powershell Error Handling by Dave Wyatt from the DevOps Collective. 
+
+  The main takeaways here are understanding the difference between terminating and nonterminating errors, the uses of the try/catch statement, and the various ErrorAction options that will you build the skills you need to handle any errors your code might throw at you. 
+
+  So far, everything has been a single block of code. 
+  Functions will be covered in the next chapter alongside how to organize code into these discrete and executable units. 
+
+
 
 
   
